@@ -1,0 +1,37 @@
+/* =========================
+   GLOBAL
+========================= */
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html{
+    scroll-behavior: smooth;
+}
+
+body{
+
+    background: #050505;
+
+    color: white;
+
+    transition:
+    background 0.5s ease,
+    color 0.5s ease;
+
+    font-family: sans-serif;
+}
+
+/* =========================
+   LIGHT THEME
+========================= */
+
+body.lightTheme{
+
+    background: #f4f4f4;
+
+    color: black;
+}

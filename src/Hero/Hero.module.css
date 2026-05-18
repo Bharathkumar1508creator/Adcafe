@@ -1,0 +1,655 @@
+/* =========================
+   CUSTOM FONT
+========================= */
+
+@font-face {
+    font-family: 'Batman';
+    src: url('../assets/fonts/batmfa__.ttf') format('truetype');
+}
+
+/* =========================
+   HERO CONTAINER
+========================= */
+
+.container {
+
+    background-image: url('../assets/Background.jpg');
+
+    background-color: black !important;
+
+    width: 100%;
+
+    min-height: 100vh;
+
+    background-repeat: no-repeat;
+
+    background-size: cover;
+
+    background-position: center;
+
+    position: relative;
+
+    overflow: hidden;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    padding: 20px;
+}
+
+/* =========================
+   OVERLAY
+========================= */
+
+.container::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background: rgba(0, 0, 0, 0.35);
+
+    z-index: 0;
+}
+
+/* =========================
+   TEXT CONTAINER
+========================= */
+
+.paracontainer {
+
+    position: relative;
+
+    z-index: 2;
+
+    width: 75%;
+
+    max-width: 950px;
+
+    padding: 30px 40px;
+
+    text-align: center;
+
+    background: rgba(0, 0, 0, 0.15);
+
+    backdrop-filter: blur(4px);
+
+    border-radius: 25px;
+
+    animation: textFade 1.5s ease;
+}
+
+/* =========================
+   HEADING
+========================= */
+
+.paracontainer h4 {
+
+    font-family: 'Batman', sans-serif;
+
+    font-size: 58px;
+
+    font-weight: 400;
+
+    margin-bottom: 22px;
+
+    line-height: 1.4;
+
+    letter-spacing: 3px;
+
+    text-transform: uppercase;
+
+    color: #f5d06f;
+
+    text-shadow:
+        0px 2px 2px rgba(0, 0, 0, 0.9),
+        0px 0px 10px rgba(212, 175, 55, 0.45),
+        0px 0px 20px rgba(255, 215, 0, 0.25);
+
+    animation: glowText 2.5s infinite alternate;
+}
+
+/* =========================
+   PARAGRAPH
+========================= */
+
+.paracontainer p {
+
+    color: white;
+
+    font-size: 21px;
+
+    line-height: 1.8;
+
+    letter-spacing: 0.5px;
+
+    text-shadow:
+        0px 0px 8px rgba(0, 0, 0, 0.95),
+        0px 0px 15px rgba(0, 0, 0, 0.75);
+
+    animation: paraFade 2s ease;
+}
+
+/* =========================
+   BUTTON CONTAINER
+========================= */
+
+.subcontainer {
+
+    position: relative;
+
+    z-index: 2;
+
+    display: flex;
+
+    gap: 22px;
+
+    margin-top: 35px;
+
+    justify-content: center;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    background: transparent !important;
+
+    padding: 0 !important;
+
+    border: none !important;
+
+    box-shadow: none !important;
+}
+
+/* =========================
+   COMMON BUTTONS
+========================= */
+
+.bookbtn,
+.gamesbtn {
+
+    padding: 14px 34px;
+
+    border-radius: 40px;
+
+    font-size: 17px;
+
+    font-weight:bolder;
+
+    letter-spacing: 1.5px;
+
+    transition: 0.3s ease;
+
+    position: relative;
+
+    overflow: hidden;
+
+    min-width: 200px;
+
+    font-family: 'Batman', sans-serif;
+
+    text-transform: uppercase;
+}
+
+/* =========================
+   GOLD BUTTON
+========================= */
+
+.bookbtn {
+
+    background: linear-gradient(
+        135deg,
+        #d4af37,
+        #f5d06f
+    );
+
+    border: none;
+
+    color: black !important;
+
+    box-shadow:
+        0px 0px 15px rgba(212, 175, 55, 0.30);
+}
+
+/* =========================
+   WHITE BUTTON
+========================= */
+
+.gamesbtn {
+
+    background: rgba(255, 255, 255, 0.08);
+
+    border: 1px solid rgba(255, 255, 255, 0.25);
+
+    color: white !important;
+
+    box-shadow:
+        0px 0px 15px rgba(255, 255, 255, 0.10);
+
+     
+}
+
+/* =========================
+   HOVER EFFECT
+========================= */
+
+.bookbtn:hover {
+
+    transform: scale(1.05);
+
+    background: linear-gradient(
+        135deg,
+        #b8860b,
+        #ffd700
+    );
+
+    color: white !important;
+
+    letter-spacing: 2px;
+
+    box-shadow:
+        0px 0px 28px rgba(255, 215, 0, 0.45);
+
+    text-shadow:
+        0px 0px 8px rgba(255, 255, 255, 0.6),
+        0px 0px 15px rgba(255, 215, 0, 0.8);
+}
+
+.gamesbtn:hover {
+
+    background: rgba(255, 255, 255, 0.90);
+
+    color: black !important;
+
+    transform: scale(1.05);
+
+    letter-spacing: 2px;
+
+    box-shadow:
+        0px 0px 20px rgba(255, 255, 255, 0.40);
+
+    text-shadow:
+        0px 0px 8px rgba(0, 0, 0, 0.35);
+}
+
+/* =========================
+   REMOVE ACTIVE / FOCUS
+========================= */
+
+.bookbtn:active,
+.gamesbtn:active,
+
+.bookbtn:focus,
+.gamesbtn:focus {
+
+    transform: none;
+
+    box-shadow: inherit;
+
+    outline: none;
+}
+
+/* =========================
+   SHINE EFFECT
+========================= */
+
+.bookbtn::before,
+.gamesbtn::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+
+    left: -120%;
+
+    width: 100%;
+
+    height: 100%;
+
+    background: rgba(255,255,255,0.20);
+
+    transform: skewX(25deg);
+
+    transition: 0.6s ease;
+}
+
+.bookbtn:hover::before,
+.gamesbtn:hover::before {
+
+    left: 120%;
+}
+
+/* =========================
+   ANIMATIONS
+========================= */
+
+@keyframes textFade {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(-60px);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0px);
+    }
+}
+
+@keyframes paraFade {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(40px);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0px);
+    }
+}
+
+@keyframes glowText {
+
+    from {
+
+        text-shadow:
+            0px 2px 2px rgba(0,0,0,0.9),
+            0px 0px 8px rgba(212,175,55,0.35),
+            0px 0px 15px rgba(255,215,0,0.18);
+    }
+
+    to {
+
+        text-shadow:
+            0px 2px 2px rgba(0,0,0,1),
+            0px 0px 12px rgba(212,175,55,0.55),
+            0px 0px 22px rgba(255,215,0,0.30);
+    }
+}
+
+/* =====================================================
+   375 × 667
+===================================================== */
+
+@media screen and (max-width:375px) {
+
+    .container {
+
+        padding: 15px;
+    }
+
+    .paracontainer {
+
+        width: 95%;
+
+        padding: 18px;
+    }
+
+    .paracontainer h4 {
+
+        font-size: 22px;
+
+        line-height: 1.5;
+
+        letter-spacing: 1px;
+    }
+
+    .paracontainer p {
+
+        font-size: 14px;
+
+        line-height: 1.7;
+    }
+
+    .subcontainer {
+
+        width: 100%;
+
+        flex-direction: column;
+
+        gap: 15px;
+    }
+
+    .bookbtn,
+    .gamesbtn {
+
+        width: 100%;
+
+        min-width: auto;
+
+        font-size: 14px;
+
+        padding: 12px 18px;
+    }
+}
+
+/* =====================================================
+   360 × 800
+===================================================== */
+
+@media screen and (min-width:360px) and (max-width:389px) {
+
+    .paracontainer {
+
+        width: 92%;
+
+        padding: 22px;
+    }
+
+    .paracontainer h4 {
+
+        font-size: 28px;
+
+        line-height: 1.5;
+    }
+
+    .paracontainer p {
+
+        font-size: 15px;
+    }
+
+    .subcontainer {
+
+        flex-direction: column;
+
+        width: 100%;
+    }
+
+    .bookbtn,
+    .gamesbtn {
+
+        width: 100%;
+
+        font-size: 15px;
+    }
+}
+
+/* =====================================================
+   390 × 844
+===================================================== */
+
+@media screen and (min-width:390px) and (max-width:411px) {
+
+    .paracontainer {
+
+        width: 90%;
+
+        padding: 24px;
+    }
+
+    .paracontainer h4 {
+
+        font-size: 32px;
+
+        line-height: 1.5;
+    }
+
+    .paracontainer p {
+
+        font-size: 16px;
+    }
+
+    .subcontainer {
+
+        width: 100%;
+
+        gap: 18px;
+    }
+
+    .bookbtn,
+    .gamesbtn {
+
+        width: 100%;
+
+        font-size: 16px;
+    }
+}
+
+/* =====================================================
+   412 × 915
+===================================================== */
+
+@media screen and (min-width:412px) and (max-width:429px) {
+
+    .paracontainer {
+
+        width: 88%;
+
+        padding: 26px;
+    }
+
+    .paracontainer h4 {
+
+        font-size: 35px;
+
+        line-height: 1.5;
+    }
+
+    .paracontainer p {
+
+        font-size: 17px;
+    }
+
+    .subcontainer {
+
+        width: 100%;
+    }
+
+    .bookbtn,
+    .gamesbtn {
+
+        width: 100%;
+
+        font-size: 16px;
+    }
+}
+
+/* =====================================================
+   iPhone 14 Pro Max
+===================================================== */
+
+@media screen and (min-width:430px) and (max-width:450px) {
+
+    .container {
+
+        padding: 20px 18px;
+    }
+
+    .paracontainer {
+
+        width: 92%;
+
+        padding: 28px 22px;
+
+        border-radius: 22px;
+    }
+
+    .paracontainer h4 {
+
+        font-size: 36px;
+
+        line-height: 1.45;
+
+        letter-spacing: 1.5px;
+
+        margin-bottom: 18px;
+    }
+
+    .paracontainer p {
+
+        font-size: 17px;
+
+        line-height: 1.9;
+    }
+
+    .subcontainer {
+
+        width: 100%;
+
+        flex-direction: column;
+
+        gap: 16px;
+
+        margin-top: 28px;
+    }
+
+    .bookbtn,
+    .gamesbtn {
+
+        width: 100%;
+
+        min-width: auto;
+
+        padding: 14px 20px;
+
+        font-size: 16px;
+        
+
+        border-radius: 35px;
+    }
+}
+
+/* =====================================================
+   TABLETS
+===================================================== */
+
+@media screen and (min-width:768px) and (max-width:991px) {
+
+    .paracontainer {
+
+        width: 85%;
+    }
+
+    .paracontainer h4 {
+
+        font-size: 46px;
+    }
+
+    .paracontainer p {
+
+        font-size: 19px;
+    }
+
+    .subcontainer {
+
+        gap: 20px;
+    }
+}

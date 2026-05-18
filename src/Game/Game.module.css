@@ -1,0 +1,523 @@
+/* ===== GAME SECTION ===== */
+div{
+    background-color: black;
+}
+.card{
+    background: rgba(15,15,15,0.95) !important;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 22px !important;
+    overflow: hidden;
+    padding: 18px;
+    color: white;
+    position: relative;
+    transition: 0.4s ease;
+    cursor: pointer;
+    height: 100%;
+    min-height: 470px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    backdrop-filter: blur(10px);
+
+    box-shadow:
+    0 0 10px rgba(0,0,0,0.4),
+    0 0 20px rgba(0,0,0,0.3);
+}
+
+
+/* IMAGE */
+
+.card img{
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    border-radius: 16px;
+    transition: 0.5s ease;
+}
+
+
+/* TITLE */
+
+.card h4{
+    font-size: 1.3rem;
+    margin-top: 18px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: white;
+}
+
+
+/* DESCRIPTION */
+
+.card p{
+    color: #cfcfcf;
+    margin-top: 10px;
+    line-height: 1.7;
+    font-size: 0.95rem;
+}
+
+
+/* RATING */
+
+.card span{
+    width: fit-content;
+    padding: 8px 18px;
+    border-radius: 30px;
+    margin-top: 15px;
+    font-weight: bold;
+    background: linear-gradient(45deg,#7b2ff7,#00c6ff);
+    box-shadow: 0 0 15px rgba(0,198,255,0.5);
+}
+
+
+/* HOVER BASE */
+
+.card:hover{
+    transform: translateY(-12px) scale(1.02);
+}
+
+
+/* IMAGE ZOOM */
+
+.card:hover img{
+    transform: scale(1.08);
+}
+
+
+/* ===== DIFFERENT ANIMATIONS ===== */
+
+
+/* PS5 */
+
+.card:nth-child(1):hover{
+    box-shadow:
+    0 0 20px #00c6ff,
+    0 0 40px #0072ff;
+}
+
+
+/* FIFA */
+
+.card:nth-child(2):hover{
+    box-shadow:
+    0 0 20px #00ff88,
+    0 0 40px #00b35a;
+}
+
+
+/* COD */
+
+.card:nth-child(3):hover{
+    transform: scale(1.03) rotate(-1deg);
+
+    box-shadow:
+    0 0 20px #ff3c00,
+    0 0 40px #ff0000;
+}
+
+
+/* RACING */
+
+.card:nth-child(4):hover{
+    transform: translateX(10px) scale(1.03);
+
+    box-shadow:
+    0 0 20px #00d9ff,
+    0 0 40px #0051ff;
+}
+
+
+/* FIGHT */
+
+.card:nth-child(5):hover{
+    animation: shake 0.3s linear infinite;
+
+    box-shadow:
+    0 0 20px #ff00ea,
+    0 0 40px #ff0055;
+}
+
+
+/* SPORTS */
+
+.card:nth-child(6):hover{
+    box-shadow:
+    0 0 20px #00ffae,
+    0 0 40px #00b7ff;
+}
+
+
+/* PARTY */
+
+.card:nth-child(7):hover{
+    transform: rotate(2deg) scale(1.03);
+
+    box-shadow:
+    0 0 20px #ffd000,
+    0 0 40px #ff8800;
+}
+
+
+/* PC */
+
+.card:nth-child(8):hover{
+    box-shadow:
+    0 0 20px #9d00ff,
+    0 0 40px #00f7ff;
+}
+
+
+/* VR */
+
+.card:nth-child(9):hover{
+    transform: perspective(1000px) rotateY(10deg);
+
+    box-shadow:
+    0 0 20px #00fff2,
+    0 0 40px #7b2ff7;
+}
+
+
+/* SHAKE */
+
+@keyframes shake{
+
+    0%{
+        transform: translateX(0);
+    }
+
+    25%{
+        transform: translateX(-4px);
+    }
+
+    50%{
+        transform: translateX(4px);
+    }
+
+    75%{
+        transform: translateX(-4px);
+    }
+
+    100%{
+        transform: translateX(0);
+    }
+}
+
+
+
+/* ===== GRID LAYOUT ===== */
+
+.gameRow{
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 30px;
+    padding: 40px;
+}
+
+
+
+/* ===== MOBILE ===== */
+
+@media(max-width:768px){
+
+    .gameRow{
+        grid-template-columns: 1fr;
+        padding: 20px;
+    }
+
+    .card{
+        min-height: auto;
+    }
+
+    .card img{
+        height: 220px;
+    }
+}
+
+/* like btn */
+
+.likeBtn{
+    position: absolute;
+    top: 15px;
+    right: 15px;
+
+    width: 45px;
+    height: 45px;
+
+    border: none;
+    border-radius: 50%;
+
+    font-size: 1.3rem;
+
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(10px);
+
+    cursor: pointer;
+
+    transition: 0.3s ease;
+
+    z-index: 10;
+}
+
+.likeBtn:hover{
+    transform: scale(1.15);
+    background: rgba(255,255,255,0.15);
+}
+
+.active{
+    box-shadow:
+    0 0 15px #ff0055,
+    0 0 30px #ff0055;
+
+    animation: pulse 0.5s ease;
+}
+
+
+@keyframes pulse{
+
+    0%{
+        transform: scale(1);
+    }
+
+    50%{
+        transform: scale(1.25);
+    }
+
+    100%{
+        transform: scale(1);
+    }
+}
+
+/* whatsapp btn */
+
+.bookBtn{
+
+    width: 100%;
+
+    padding: 15px 20px;
+
+    border: none;
+
+    border-radius: 16px;
+
+    background: linear-gradient(
+        135deg,
+        #0f0f0f,
+        #1b1b1b
+    );
+
+    color: white;
+
+    font-size: 1rem;
+
+    font-weight: 700;
+
+    letter-spacing: 1px;
+
+    cursor: pointer;
+
+    margin-top: 18px;
+
+    transition: 0.4s ease;
+
+    position: relative;
+
+    overflow: hidden;
+
+    border: 1px solid rgba(255,255,255,0.08);
+
+    box-shadow:
+    inset 0 0 10px rgba(255,255,255,0.03),
+    0 0 10px rgba(0,0,0,0.5);
+}
+
+
+
+/* TOP LIGHT */
+
+.bookBtn::before{
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 50%;
+
+    background: rgba(255,255,255,0.05);
+
+    border-radius: 16px 16px 40px 40px;
+}
+
+
+
+/* BOTTOM GLOW */
+
+.bookBtn::after{
+
+    content: "";
+
+    position: absolute;
+
+    bottom: -20px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 70%;
+    height: 20px;
+
+    background: rgba(0,198,255,0.35);
+
+    filter: blur(18px);
+
+    opacity: 0;
+
+    transition: 0.4s ease;
+}
+
+
+
+/* HOVER */
+
+.bookBtn:hover{
+
+    transform: translateY(-5px);
+
+    letter-spacing: 2px;
+
+    background: linear-gradient(
+        135deg,
+        #121212,
+        #232323
+    );
+
+    border-color: #00c6ff;
+
+    box-shadow:
+    0 0 15px rgba(0,198,255,0.35),
+    0 0 35px rgba(123,47,247,0.25);
+}
+
+
+
+/* SHOW GLOW */
+
+.bookBtn:hover::after{
+
+    opacity: 1;
+}
+
+
+
+/* CLICK */
+
+.bookBtn:active{
+
+    transform: scale(0.97);
+}
+
+/*  */
+
+.mainSection{
+    background: radial-gradient(circle at top, #0a0a0a, #000000);
+    padding: 50px 0;
+    color: white;
+    overflow: hidden;
+    position: relative;
+}
+
+/* subtle moving gold glow background */
+.mainSection::before{
+    content: "";
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(255,215,0,0.15), transparent 70%);
+    top: -100px;
+    left: -100px;
+    animation: floatGlow 6s ease-in-out infinite;
+}
+
+@keyframes floatGlow{
+    0% { transform: translate(0,0); }
+    50% { transform: translate(80px,60px); }
+    100% { transform: translate(0,0); }
+}
+
+.headingSection{
+    text-align: center;
+    margin-bottom: 50px;
+    position: relative;
+    z-index: 2;
+}
+
+.smallTitle{
+    color: #d4af37; /* gold */
+    font-size: 0.9rem;
+    letter-spacing: 4px;
+    font-weight: 600;
+    text-transform: uppercase;
+    animation: fadeDown 1s ease forwards;
+}
+
+/* MAIN TITLE */
+.headingSection h1{
+    font-size: 3rem;
+    font-weight: 900;
+    margin: 10px 0;
+    letter-spacing: 2px;
+
+    background: linear-gradient(90deg, #d4af37, #fff3b0, #b8860b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    animation: glowText 2.5s infinite alternate;
+}
+
+/* DESCRIPTION */
+.mainDesc{
+    max-width: 700px;
+    margin: auto;
+    color: #cfcfcf;
+    line-height: 1.8;
+    animation: fadeUp 1.2s ease forwards;
+}
+
+@keyframes glowText{
+    0%{
+        text-shadow: 0 0 5px rgba(212,175,55,0.2);
+        transform: translateY(0);
+    }
+    100%{
+        text-shadow: 0 0 20px rgba(212,175,55,0.6);
+        transform: translateY(-2px);
+    }
+}
+
+@keyframes fadeDown{
+    from{
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to{
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeUp{
+    from{
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to{
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
